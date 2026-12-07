@@ -5,7 +5,7 @@ export const profile = {
     'I coordinate supply and delivery for an aerospace assembly line at LMI Aerospace in Auburn, Washington. I also write the Python and SQL that pulls supplier, purchase order, and lead-time data out of our ERP, so shortages show up before they reach the line.',
   seeking: 'Looking for supply chain data analyst roles in aerospace and manufacturing, in the Seattle area or remote.',
   githubUrl: 'https://github.com/mossfunki',
-  statement: 'I keep an aerospace assembly line supplied, and write the code that spots shortages before they reach it.',
+  statement: 'I turn supplier, PO, and lead‑time data into decisions that keep aerospace production on schedule.',
   story: [
     'I studied economics at Cal Poly Humboldt with a concentration in data science. In my last semester I worked as a research analyst, using SQL and Python on years of student records to predict which courses students would struggle in.',
     'From there I moved into supply chain: purchasing support, supplier follow-up, and inventory dashboards at mLab Supply, plus a contract building ETL pipelines and market analyses for an early-stage startup. In August 2026 I joined LMI Aerospace in Auburn, Washington.',
