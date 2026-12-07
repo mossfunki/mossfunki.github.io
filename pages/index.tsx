@@ -24,10 +24,21 @@ export default function Home() {
 
       <main className="mx-auto max-w-page px-6 pb-24 pt-16 md:pt-24">
         <header>
-          <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] md:text-[3.25rem]">
-            {profile.name}
-          </h1>
-          <p className="mt-2 text-xl text-slate">Supply chain data analyst</p>
+          <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] md:text-[3.25rem]">
+                {profile.name}
+              </h1>
+              <p className="mt-2 text-xl text-slate">Supply chain data analyst</p>
+            </div>
+            <img
+              src="/portrait.jpg"
+              alt={`Portrait of ${profile.name}`}
+              width={112}
+              height={112}
+              className="h-24 w-24 flex-none rounded-md object-cover sm:h-28 sm:w-28"
+            />
+          </div>
           <p className="mt-8 max-w-[38rem] text-[1.1875rem] leading-relaxed">{profile.subhead}</p>
           <p className="mt-4 max-w-[38rem] text-slate">{profile.seeking}</p>
 
