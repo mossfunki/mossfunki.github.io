@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import BulletText from '@/components/BulletText';
+import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from '@/components/Icons';
 import ProjectArt from '@/components/ProjectArt';
 import Schedule from '@/components/Schedule';
 import { credentials, experience, profile, projects, techGroups } from '@/lib/data';
@@ -15,7 +16,7 @@ function Ticks() {
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="font-serif text-xl italic text-mist">{children}</p>;
+  return <p className="text-sm font-medium text-mist">{children}</p>;
 }
 
 const MONOGRAM: Record<string, string> = {
@@ -46,7 +47,8 @@ export default function Home() {
               </div>
             </div>
             <span className="font-medium md:absolute md:left-1/2 md:-translate-x-1/2">{profile.name}</span>
-            <a className="btn btn-gloss text-sm" href={`mailto:${profile.email}`}>
+            <a className="btn btn-light btn-sm" href={`mailto:${profile.email}`}>
+              <MailIcon />
               Email me
             </a>
           </div>
@@ -59,20 +61,27 @@ export default function Home() {
             <div className="relative px-6 pb-14 pt-28 md:px-8 md:pt-44">
               <p className="reveal text-mist">Supply chain data analyst, Auburn, Washington</p>
               <h1
-                className="reveal mt-5 max-w-[64rem] font-serif text-[2.5rem] font-light leading-[1.08] tracking-[-0.015em] md:text-[4.25rem]"
+                className="reveal mt-5 max-w-[60rem] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.045em] md:text-[4.5rem]"
                 style={{ animationDelay: '120ms' }}
               >
                 {profile.statement}
               </h1>
               <div className="reveal mt-10 flex flex-wrap gap-3" style={{ animationDelay: '260ms' }}>
                 <a className="btn btn-primer" href={`mailto:${profile.email}`}>
+                  <MailIcon />
                   Email me
                 </a>
-                <a className="btn btn-gloss" href={profile.resumeHref} download>
+                <a className="btn btn-light" href={profile.resumeHref} download>
+                  <DownloadIcon />
                   Download résumé
                 </a>
                 <a className="btn btn-ghost" href={profile.linkedinUrl}>
+                  <LinkedInIcon />
                   LinkedIn
+                </a>
+                <a className="btn btn-ghost" href={profile.githubUrl}>
+                  <GitHubIcon />
+                  GitHub
                 </a>
               </div>
             </div>
@@ -109,7 +118,7 @@ export default function Home() {
                     height={480}
                     className="aspect-square w-full object-cover"
                   />
-                  <figcaption className="absolute inset-x-0 bottom-4 text-center font-serif text-lg italic text-[#2a2f36]">
+                  <figcaption className="absolute inset-x-0 bottom-4 text-center text-sm font-medium tracking-[-0.01em] text-[#2a2f36]">
                     Off the clock
                   </figcaption>
                 </div>
@@ -177,7 +186,8 @@ export default function Home() {
               <div className="mt-10">
                 <Schedule />
               </div>
-              <a className="btn btn-gloss mt-10" href={profile.resumeHref} download>
+              <a className="btn btn-light mt-10" href={profile.resumeHref} download>
+                <DownloadIcon />
                 Download my résumé
               </a>
             </div>
@@ -196,8 +206,8 @@ export default function Home() {
                     <ProjectArt code={p.code} />
                   </div>
                   <div className="p-6">
-                    <p className="font-serif text-[0.95rem] italic text-mist">{p.context}</p>
-                    <h3 className="mt-2 text-lg font-semibold leading-snug">{p.name}</h3>
+                    <p className="text-sm text-mist">{p.context}</p>
+                    <h3 className="mt-2 text-xl font-semibold leading-snug tracking-[-0.02em]">{p.name}</h3>
                     <p className="mt-3 text-[0.9375rem] leading-relaxed text-frost/85">
                       {p.problem} {p.solution}
                     </p>
@@ -259,17 +269,20 @@ export default function Home() {
           <footer className="relative overflow-hidden">
             <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60" />
             <div className="relative px-6 py-20 md:px-8 md:py-24">
-              <h2 className="max-w-[40rem] font-serif text-[2.25rem] font-light leading-[1.1] md:text-[3rem]">
+              <h2 className="max-w-[40rem] text-[2.25rem] font-medium leading-[1.05] tracking-[-0.04em] md:text-[3.25rem]">
                 Hiring for supply chain analytics? I&apos;d like to hear about it.
               </h2>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <a className="btn btn-primer" href={`mailto:${profile.email}`}>
+                  <MailIcon />
                   Email me
                 </a>
                 <a className="btn btn-ghost" href={profile.linkedinUrl}>
+                  <LinkedInIcon />
                   LinkedIn
                 </a>
                 <a className="btn btn-ghost" href={profile.githubUrl}>
+                  <GitHubIcon />
                   GitHub
                 </a>
               </div>

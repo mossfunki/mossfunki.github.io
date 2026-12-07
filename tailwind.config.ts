@@ -20,8 +20,7 @@ const config: Config = {
         'primer-ink': '#56601A',
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         page: '46rem',

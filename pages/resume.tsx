@@ -23,19 +23,19 @@ export default function Resume() {
         </nav>
 
         <header className="border-b border-rule pb-5">
-          <h1 className="font-serif text-[2.25rem] font-semibold leading-tight">{profile.name}</h1>
+          <h1 className="text-[2.25rem] font-semibold leading-tight tracking-[-0.03em]">{profile.name}</h1>
           <p className="mt-1 text-slate">
             {profile.email}, {profile.linkedin}, {profile.site}
           </p>
         </header>
 
         <section className="mt-6" aria-labelledby="r-summary">
-          <h2 id="r-summary" className="font-serif text-xl font-semibold">Summary</h2>
+          <h2 id="r-summary" className="text-lg font-semibold tracking-[-0.01em]">Summary</h2>
           <p className="mt-2">{profile.subhead}</p>
         </section>
 
         <section className="mt-6" aria-labelledby="r-exp">
-          <h2 id="r-exp" className="font-serif text-xl font-semibold">Experience</h2>
+          <h2 id="r-exp" className="text-lg font-semibold tracking-[-0.01em]">Experience</h2>
           <div className="mt-3 space-y-5">
             {experience.map((e) => (
               <div key={`${e.short}-${e.start}`} className="break-inside-avoid">
@@ -62,7 +62,7 @@ export default function Resume() {
         </section>
 
         <section className="mt-6 break-inside-avoid" aria-labelledby="r-skills">
-          <h2 id="r-skills" className="font-serif text-xl font-semibold">Skills</h2>
+          <h2 id="r-skills" className="text-lg font-semibold tracking-[-0.01em]">Skills</h2>
           <dl className="mt-2 space-y-1">
             {techGroups.map((g) => (
               <div key={g.tag}>
@@ -74,7 +74,7 @@ export default function Resume() {
         </section>
 
         <section className="mt-6 break-inside-avoid" aria-labelledby="r-edu">
-          <h2 id="r-edu" className="font-serif text-xl font-semibold">Education</h2>
+          <h2 id="r-edu" className="text-lg font-semibold tracking-[-0.01em]">Education</h2>
           <p className="mt-2">
             {credentials.degree}, {credentials.school}
           </p>
