@@ -3,9 +3,23 @@ import BulletText from '@/components/BulletText';
 import Schedule from '@/components/Schedule';
 import { credentials, experience, profile, projects, techGroups } from '@/lib/data';
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  first = false,
+  children,
+}: {
+  id: string;
+  title: string;
+  first?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-20 border-t border-rule pt-10">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={first ? 'pt-16 md:pt-20' : 'mt-20 border-t border-rule pt-10'}
+    >
       <h2 id={`${id}-title`} className="font-serif text-[1.75rem] font-semibold leading-tight">
         {title}
       </h2>
@@ -22,25 +36,25 @@ export default function Home() {
         <meta name="description" content={profile.subhead} />
       </Head>
 
-      <main className="mx-auto max-w-page px-6 pb-24 pt-16 md:pt-24">
-        <header>
+      <header className="on-band border-b-[6px] border-primer bg-band text-white">
+        <div className="mx-auto max-w-page px-6 pb-16 pt-16 md:pb-20 md:pt-24">
           <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] md:text-[3.25rem]">
                 {profile.name}
               </h1>
-              <p className="mt-2 text-xl text-slate">Supply chain data analyst</p>
+              <p className="mt-2 text-xl text-band-muted">Supply chain data analyst</p>
             </div>
             <img
               src="/portrait.jpg"
               alt={`Portrait of ${profile.name}`}
               width={112}
               height={112}
-              className="h-24 w-24 flex-none rounded-md object-cover sm:h-28 sm:w-28"
+              className="h-24 w-24 flex-none rounded-md object-cover ring-2 ring-white/20 sm:h-28 sm:w-28"
             />
           </div>
           <p className="mt-8 max-w-[38rem] text-[1.1875rem] leading-relaxed">{profile.subhead}</p>
-          <p className="mt-4 max-w-[38rem] text-slate">{profile.seeking}</p>
+          <p className="mt-4 max-w-[38rem] text-band-muted">{profile.seeking}</p>
 
           <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2">
             <li>
@@ -64,9 +78,11 @@ export default function Home() {
               </a>
             </li>
           </ul>
-        </header>
+        </div>
+      </header>
 
-        <Section id="experience" title="Experience">
+      <main className="mx-auto max-w-page px-6 pb-24">
+        <Section id="experience" title="Experience" first>
           <Schedule />
 
           <div className="mt-12 space-y-12">

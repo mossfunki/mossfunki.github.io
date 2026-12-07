@@ -32,6 +32,12 @@ body {
 .link:hover {
   text-decoration-color: #56601a;
 }
+.on-band .link:hover {
+  text-decoration-color: #ffffff;
+}
+.on-band :focus-visible {
+  outline-color: #b9c25a;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .link {

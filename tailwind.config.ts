@@ -6,6 +6,8 @@ const config: Config = {
     extend: {
       colors: {
         paper: '#FBFBF9',
+        band: '#1F2D3F',
+        'band-muted': '#AEB8C5',
         ink: '#1C2430',
         slate: '#5A6472',
         rule: '#DCDFE3',
