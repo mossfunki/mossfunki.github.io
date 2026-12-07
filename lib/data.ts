@@ -5,6 +5,11 @@ export const profile = {
     'I coordinate supply and delivery for an aerospace assembly line at LMI Aerospace in Auburn, Washington. I also write the Python and SQL that pulls supplier, purchase order, and lead-time data out of our ERP, so shortages show up before they reach the line.',
   seeking: 'Looking for supply chain data analyst roles in aerospace and manufacturing, in the Seattle area or remote.',
   githubUrl: 'https://github.com/mossfunki',
+  facts: [
+    { label: 'Currently at', value: 'LMI Aerospace' },
+    { label: 'Daily tools', value: 'Python, SQL, AS400' },
+    { label: 'ASCM certification', value: 'CSCP, in progress' },
+  ],
   email: 'benjaminmonroelab@gmail.com',
   linkedin: 'linkedin.com/in/benjamin-lab-monroe',
   linkedinUrl: 'https://linkedin.com/in/benjamin-lab-monroe',
