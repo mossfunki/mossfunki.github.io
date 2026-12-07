@@ -3,9 +3,9 @@ import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
 
 const links = [
-  { href: '#stack', label: 'Stack' },
-  { href: '#work-orders', label: 'Work Orders' },
-  { href: '#route', label: 'Route' },
+  { href: '#route', label: 'Experience' },
+  { href: '#work-orders', label: 'Projects' },
+  { href: '#stack', label: 'Skills' },
 ];
 
 export default function Nav() {

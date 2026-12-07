@@ -16,8 +16,10 @@ export default function Experience() {
               <div>
                 <h3 className="text-xl font-semibold text-ink">{e.company}</h3>
                 <p className="font-mono text-sm text-ink-dim">{e.title}</p>
-                {e.engagementType && (
-                  <p className="tag-label mt-1 text-alert">{e.engagementType}</p>
+                {(e.location || e.engagementType) && (
+                  <p className="tag-label mt-1">
+                    {[e.location, e.engagementType].filter(Boolean).join(' · ')}
+                  </p>
                 )}
               </div>
               <p className="tag-label whitespace-nowrap">

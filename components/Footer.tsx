@@ -44,18 +44,13 @@ export default function Footer() {
           <div className="tag-label mb-3">Dispatch</div>
           <h2 className="placard-heading text-3xl md:text-4xl">Get In Touch</h2>
           <p className="mt-4 max-w-sm text-sm text-ink-dim">
-            Open to mid-level supply chain data analyst and business intelligence engineer roles.
+            Open to supply chain data analyst roles in aerospace and manufacturing — Seattle area or remote.
             Reach out directly or send a note below.
           </p>
           <ul className="mt-6 space-y-2 font-mono text-sm">
             <li>
               <a href={`mailto:${profile.email}`} className="text-teal hover:text-amber">
                 {profile.email}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`} className="text-teal hover:text-amber">
-                {profile.phone}
               </a>
             </li>
             <li>

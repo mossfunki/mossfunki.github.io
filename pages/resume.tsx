@@ -29,7 +29,7 @@ export default function Resume() {
             <h1 className="placard-heading text-3xl md:text-4xl">{profile.name}</h1>
             <p className="mt-1 text-lg text-ink-dim">{profile.headline}</p>
             <p className="mt-3 font-mono text-sm text-ink-dim">
-              {profile.phone} · {profile.email} · {profile.linkedin} · {profile.site}
+              {profile.email} · {profile.linkedin} · {profile.site}
             </p>
           </header>
 
@@ -49,10 +49,6 @@ export default function Resume() {
             <h2 id="skills-heading" className="tag-label mb-3 text-teal">
               Core Skills
             </h2>
-            <p className="mb-3 text-sm text-ink">
-              Demand Forecasting, Inventory Analytics, Logistics Network Analysis, Supply Chain Modeling,
-              Operations Analytics, Cost-Benefit Analysis, KPI Reporting, Process Automation.
-            </p>
             <dl className="space-y-1.5 text-sm">
               {techGroups.map((g) => (
                 <div key={g.tag} className="flex gap-2">
@@ -74,6 +70,7 @@ export default function Resume() {
                     <h3 className="font-semibold text-ink">
                       {e.company} — {e.title}
                       {e.engagementType ? ` (${e.engagementType})` : ''}
+                      {e.location ? <span className="font-normal text-ink-dim"> · {e.location}</span> : null}
                     </h3>
                     <p className="whitespace-nowrap font-mono text-xs text-ink-dim">
                       {e.start} – {e.end}

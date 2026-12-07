@@ -18,7 +18,7 @@ export default function Hero() {
           href="#work-orders"
           className="rounded-sm bg-amber px-6 py-3 font-mono text-sm font-semibold uppercase tracking-tag text-bg transition-opacity hover:opacity-90"
         >
-          View Case Studies
+          View Projects
         </a>
         <a
           href={profile.resumeHref}

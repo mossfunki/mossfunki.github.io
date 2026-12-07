@@ -17,9 +17,9 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <TechStack />
-        <Projects />
         <Experience />
+        <Projects />
+        <TechStack />
       </main>
       <Footer />
     </>
