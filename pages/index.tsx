@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>{`${profile.name}, supply chain data analyst`}</title>
+        <title>{`${profile.name} | Supply Chain Data Analyst`}</title>
         <meta name="description" content={profile.subhead} />
         <meta name="theme-color" content="#0B1118" />
         <style>{`html{background:#0B1118}`}</style>
@@ -49,7 +49,7 @@ export default function Home() {
             <span className="font-medium md:absolute md:left-1/2 md:-translate-x-1/2">{profile.name}</span>
             <a className="btn btn-light btn-sm" href={`mailto:${profile.email}`}>
               <MailIcon />
-              Email me
+              Email Me
             </a>
           </div>
         </nav>
@@ -59,21 +59,21 @@ export default function Home() {
           <section className="relative overflow-hidden border-b border-hair">
             <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-[26rem]" />
             <div className="relative px-6 pb-14 pt-28 md:px-8 md:pt-44">
-              <p className="reveal text-mist">Supply chain data analyst, Auburn, Washington</p>
+              <p className="reveal text-center text-mist">{profile.headline}, Auburn, Washington</p>
               <h1
-                className="reveal mt-5 max-w-[60rem] text-[2.5rem] font-medium leading-[1.04] tracking-[-0.045em] md:text-[4.5rem]"
+                className="reveal mx-auto mt-5 max-w-[56rem] text-balance text-center text-[2.5rem] font-medium leading-[1.04] tracking-[-0.045em] md:text-[3.75rem] lg:text-[4.5rem]"
                 style={{ animationDelay: '120ms' }}
               >
                 {profile.statement}
               </h1>
-              <div className="reveal mt-10 flex flex-wrap gap-3" style={{ animationDelay: '260ms' }}>
+              <div className="reveal mt-10 flex flex-wrap justify-center gap-3" style={{ animationDelay: '260ms' }}>
                 <a className="btn btn-primer" href={`mailto:${profile.email}`}>
                   <MailIcon />
-                  Email me
+                  Email Me
                 </a>
                 <a className="btn btn-light" href={profile.resumeHref} download>
                   <DownloadIcon />
-                  Download résumé
+                  Download Résumé
                 </a>
                 <a className="btn btn-ghost" href={profile.linkedinUrl}>
                   <LinkedInIcon />
@@ -87,7 +87,7 @@ export default function Home() {
             </div>
             <dl className="relative grid border-t border-hair sm:grid-cols-3">
               {profile.facts.map((f, i) => (
-                <div key={f.label} className={`px-6 py-5 md:px-8 ${i > 0 ? 'border-t border-hair sm:border-l sm:border-t-0' : ''}`}>
+                <div key={f.label} className={`px-6 py-5 text-center md:px-8 ${i > 0 ? 'border-t border-hair sm:border-l sm:border-t-0' : ''}`}>
                   <dt className="text-sm text-mist">{f.label}</dt>
                   <dd className="mt-1 font-medium">{f.value}</dd>
                 </div>
@@ -99,7 +99,7 @@ export default function Home() {
           {/* Story */}
           <section id="story" className="relative grid scroll-mt-14 border-b border-hair bg-night md:grid-cols-2">
             <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
-              <Label>How I got here</Label>
+              <Label>How I Got Here</Label>
               <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
                 {profile.story.map((p, i) => (
                   <p key={i}>{p}</p>
@@ -119,7 +119,7 @@ export default function Home() {
                     className="aspect-square w-full object-cover"
                   />
                   <figcaption className="absolute inset-x-0 bottom-4 text-center text-sm font-medium tracking-[-0.01em] text-[#2a2f36]">
-                    Off the clock
+                    Off the Clock
                   </figcaption>
                 </div>
               </figure>
@@ -130,7 +130,7 @@ export default function Home() {
           {/* Experience */}
           <section id="experience" className="relative grid scroll-mt-14 border-b border-hair bg-night md:grid-cols-[1.15fr_1fr]">
             <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
-              <Label>Where I&apos;ve worked</Label>
+              <Label>Where I&apos;ve Worked</Label>
               <div className="mt-6">
                 {experience.map((e) => {
                   const current = e.end === 'Present';
@@ -177,7 +177,7 @@ export default function Home() {
               </div>
             </div>
             <div className="border-t border-hair px-6 py-12 md:border-t-0 md:px-8 md:py-14">
-              <Label>Where I stand</Label>
+              <Label>Where I Stand</Label>
               <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
                 {profile.stance.map((p, i) => (
                   <p key={i}>{p}</p>
@@ -188,7 +188,7 @@ export default function Home() {
               </div>
               <a className="btn btn-light mt-10" href={profile.resumeHref} download>
                 <DownloadIcon />
-                Download my résumé
+                Download My Résumé
               </a>
             </div>
             <Ticks />
@@ -197,7 +197,7 @@ export default function Home() {
           {/* Projects */}
           <section id="projects" className="relative scroll-mt-14 border-b border-hair bg-night">
             <div className="px-6 pt-12 md:px-8 md:pt-14">
-              <Label>Selected projects</Label>
+              <Label>Selected Projects</Label>
             </div>
             <div className="grid gap-5 px-6 pb-12 pt-6 md:grid-cols-2 md:px-8 md:pb-14">
               {projects.map((p) => (
@@ -237,7 +237,7 @@ export default function Home() {
           {/* Skills + education */}
           <section className="relative grid border-b border-hair bg-night md:grid-cols-2">
             <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
-              <Label>What I work with</Label>
+              <Label>What I Work With</Label>
               <dl className="mt-6 space-y-5">
                 {techGroups.map((g) => (
                   <div key={g.tag}>
@@ -257,7 +257,7 @@ export default function Home() {
                 <div>
                   <dt className="text-sm font-medium">ASCM</dt>
                   <dd className="mt-1 text-[0.9375rem] text-mist">
-                    {credentials.cert}, {credentials.certNote.toLowerCase()}
+                    {credentials.cert} ({credentials.certNote})
                   </dd>
                 </div>
               </dl>
@@ -269,13 +269,13 @@ export default function Home() {
           <footer className="relative overflow-hidden">
             <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60" />
             <div className="relative px-6 py-20 md:px-8 md:py-24">
-              <h2 className="max-w-[40rem] text-[2.25rem] font-medium leading-[1.05] tracking-[-0.04em] md:text-[3.25rem]">
-                Hiring for supply chain analytics? I&apos;d like to hear about it.
+              <h2 className="mx-auto max-w-[44rem] text-balance text-center text-[2.25rem] font-medium leading-[1.05] tracking-[-0.04em] md:text-[3.25rem]">
+                Hiring for Supply Chain Analytics? I&apos;d Like to Hear About It.
               </h2>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <a className="btn btn-primer" href={`mailto:${profile.email}`}>
                   <MailIcon />
-                  Email me
+                  Email Me
                 </a>
                 <a className="btn btn-ghost" href={profile.linkedinUrl}>
                   <LinkedInIcon />
@@ -286,7 +286,7 @@ export default function Home() {
                   GitHub
                 </a>
               </div>
-              <p className="mt-8 text-sm text-mist">{profile.email}</p>
+              <p className="mt-8 text-center text-sm text-mist">{profile.email}</p>
             </div>
           </footer>
         </main>

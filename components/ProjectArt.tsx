@@ -36,11 +36,11 @@ function Arrow({ x1, x2, y }: { x1: number; x2: number; y: number }) {
 function Pipeline() {
   return (
     <svg viewBox="0 0 480 220" className="h-full w-full" role="img" aria-label="Data flow: AS400 database, Python and SQL pipeline, daily tracking view">
-      <Box x={20} y={83} w={120} label="AS400 (DB2)" sub="ERP records" />
+      <Box x={20} y={83} w={120} label="AS400 (DB2)" sub="ERP Records" />
       <Arrow x1={140} x2={180} y={110} />
-      <Box x={180} y={83} w={120} label="Python + SQL" sub="pyodbc queries" />
+      <Box x={180} y={83} w={120} label="Python + SQL" sub="pyodbc Queries" />
       <Arrow x1={300} x2={340} y={110} />
-      <Box x={340} y={83} w={120} label="Tracking view" sub="risks, same day" accent />
+      <Box x={340} y={83} w={120} label="Tracking View" sub="Risks, Same Day" accent />
       <text x={240} y={190} textAnchor="middle" fill={MIST} fontSize="11">
         Replaced about 12 hours a week of manual tracking
       </text>
@@ -90,14 +90,14 @@ function ForecastChart() {
 function FreightFlow() {
   return (
     <svg viewBox="0 0 480 220" className="h-full w-full" role="img" aria-label="Data flow: BTS freight data and Census data, combined into a Streamlit dashboard">
-      <Box x={20} y={40} w={130} label="BTS FAF5" sub="freight, 2018–2022" />
-      <Box x={20} y={126} w={130} label="Census ACS" sub="county economics" />
+      <Box x={20} y={40} w={130} label="BTS FAF5" sub="Freight, 2018–2022" />
+      <Box x={20} y={126} w={130} label="Census ACS" sub="County Economics" />
       <g stroke={MIST} strokeWidth="1.25" fill="none">
         <path d="M150 67 C 180 67, 180 110, 205 110" />
         <path d="M150 153 C 180 153, 180 110, 205 110" />
       </g>
       <Arrow x1={200} x2={215} y={110} />
-      <Box x={215} y={83} w={110} label="Pipeline" sub="reshape, aggregate" />
+      <Box x={215} y={83} w={110} label="Pipeline" sub="Reshape, Aggregate" />
       <Arrow x1={325} x2={350} y={110} />
       <Box x={350} y={83} w={110} label="Dashboard" sub="WA, OR, ID" accent />
     </svg>
@@ -106,9 +106,9 @@ function FreightFlow() {
 
 function Isochrones() {
   const rings = [
-    { r: 92, label: '30 min', o: 0.08 },
-    { r: 64, label: '20 min', o: 0.14 },
-    { r: 36, label: '10 min', o: 0.3 },
+    { r: 92, label: '30 Min', o: 0.08 },
+    { r: 64, label: '20 Min', o: 0.14 },
+    { r: 36, label: '10 Min', o: 0.3 },
   ];
   return (
     <svg viewBox="0 0 480 220" className="h-full w-full" role="img" aria-label="Diagram of 10, 20 and 30 minute drive-time rings around a distribution hub">

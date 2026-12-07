@@ -8,17 +8,17 @@ export default function Resume() {
   return (
     <>
       <Head>
-        <title>{`${profile.name}, résumé`}</title>
+        <title>{`${profile.name} | Résumé`}</title>
         <meta name="description" content={`Résumé for ${profile.name}, supply chain data analyst.`} />
       </Head>
 
       <main className="mx-auto max-w-page px-6 py-12 print:max-w-none print:px-0 print:py-0">
         <nav className="print-hidden mb-10 flex items-center justify-between">
           <Link href="/" className="link">
-            Back to site
+            Back to Site
           </Link>
           <button onClick={() => window.print()} className="link">
-            Print or save as PDF
+            Print or Save as PDF
           </button>
         </nav>
 
@@ -79,7 +79,7 @@ export default function Resume() {
             {credentials.degree}, {credentials.school}
           </p>
           <p>
-            {credentials.cert}, {credentials.certNote.toLowerCase()}
+            {credentials.cert} ({credentials.certNote})
           </p>
         </section>
       </main>

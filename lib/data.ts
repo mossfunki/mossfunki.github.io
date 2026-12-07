@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Benjamin Lab',
-  headline: 'Supply chain data analyst',
+  headline: 'Supply Chain Data Analyst',
   subhead:
     'I coordinate supply and delivery for an aerospace assembly line at LMI Aerospace in Auburn, Washington. I also write the Python and SQL that pulls supplier, purchase order, and lead-time data out of our ERP, so shortages show up before they reach the line.',
   seeking: 'Looking for supply chain data analyst roles in aerospace and manufacturing, in the Seattle area or remote.',
@@ -15,9 +15,9 @@ export const profile = {
     'When a task repeats, I automate it. My Python and SQL pipelines against our AS400 system removed about 12 hours of manual tracking a week. Next, I want a role where that is the whole job: supply chain analytics for an aerospace or manufacturing team.',
   ],
   facts: [
-    { label: 'Currently at', value: 'LMI Aerospace' },
-    { label: 'Daily tools', value: 'Python, SQL, AS400' },
-    { label: 'ASCM certification', value: 'CSCP, in progress' },
+    { label: 'Currently At', value: 'LMI Aerospace' },
+    { label: 'Daily Tools', value: 'Python, SQL, AS400' },
+    { label: 'ASCM Certification', value: 'CSCP, In Progress' },
   ],
   email: 'benjaminmonroelab@gmail.com',
   linkedin: 'linkedin.com/in/benjamin-lab-monroe',
@@ -31,7 +31,7 @@ export const credentials = {
   degree: "Bachelor's Degree in Economics, Concentration in Data Science",
   school: 'Cal Poly Humboldt',
   cert: 'ASCM Certified Supply Chain Professional (CSCP)',
-  certNote: 'In progress',
+  certNote: 'In Progress',
 };
 
 export const metrics = [
@@ -179,7 +179,7 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    company: 'Ix, an early-stage startup',
+    company: 'Ix (Early-Stage Startup)',
     short: 'Ix',
     title: 'Data Analyst',
     engagementType: 'Contract',
