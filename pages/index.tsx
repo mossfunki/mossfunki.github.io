@@ -1,27 +1,151 @@
 import Head from 'next/head';
-import Nav from '@/components/Nav';
-import Hero from '@/components/Hero';
-import TechStack from '@/components/TechStack';
-import Projects from '@/components/Projects';
-import Experience from '@/components/Experience';
-import Footer from '@/components/Footer';
-import { profile } from '@/lib/data';
+import BulletText from '@/components/BulletText';
+import Schedule from '@/components/Schedule';
+import { credentials, experience, profile, projects, techGroups } from '@/lib/data';
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="mt-20 border-t border-rule pt-10">
+      <h2 id={`${id}-title`} className="font-serif text-[1.75rem] font-semibold leading-tight">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <Head>
-        <title>{`${profile.name} — ${profile.headline}`}</title>
+        <title>{`${profile.name}, supply chain data analyst`}</title>
         <meta name="description" content={profile.subhead} />
       </Head>
-      <Nav />
-      <main>
-        <Hero />
-        <Experience />
-        <Projects />
-        <TechStack />
+
+      <main className="mx-auto max-w-page px-6 pb-24 pt-16 md:pt-24">
+        <header>
+          <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] md:text-[3.25rem]">
+            {profile.name}
+          </h1>
+          <p className="mt-2 text-xl text-slate">Supply chain data analyst</p>
+          <p className="mt-8 max-w-[38rem] text-[1.1875rem] leading-relaxed">{profile.subhead}</p>
+          <p className="mt-4 max-w-[38rem] text-slate">{profile.seeking}</p>
+
+          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2">
+            <li>
+              <a className="link font-medium" href={`mailto:${profile.email}`}>
+                Email
+              </a>
+            </li>
+            <li>
+              <a className="link font-medium" href={profile.linkedinUrl}>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a className="link font-medium" href={profile.githubUrl}>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a className="link font-medium" href={profile.resumeHref} download>
+                Résumé (PDF)
+              </a>
+            </li>
+          </ul>
+        </header>
+
+        <Section id="experience" title="Experience">
+          <Schedule />
+
+          <div className="mt-12 space-y-12">
+            {experience.map((e) => (
+              <article key={`${e.short}-${e.start}`} className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
+                <p className="text-sm tabular-nums text-slate md:pt-1">
+                  {e.start} to {e.end}
+                </p>
+                <div>
+                  <h3 className="text-lg font-semibold leading-snug">{e.title}</h3>
+                  <p className="text-slate">
+                    {e.company}, {e.location}
+                    {e.engagementType ? `. ${e.engagementType}.` : ''}
+                  </p>
+                  <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-bar">
+                    {e.bullets.map((b, i) => (
+                      <li key={i}>
+                        <BulletText text={b} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="projects" title="Selected projects">
+          <div className="mt-8 space-y-12">
+            {projects.map((p) => (
+              <article key={p.code}>
+                <h3 className="text-lg font-semibold leading-snug">
+                  {p.githubHref ? (
+                    <a className="link" href={p.githubHref}>
+                      {p.name}
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </h3>
+                <p className="text-sm text-slate">{p.context}</p>
+                <p className="mt-3">
+                  {p.problem} {p.solution}
+                </p>
+                <p className="mt-3">
+                  <span className="font-semibold">Result: </span>
+                  {p.roi}
+                </p>
+                <p className="mt-2 text-sm text-slate">Tools: {p.stack.join(', ')}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="skills" title="Skills">
+          <dl className="mt-8 space-y-5">
+            {techGroups.map((g) => (
+              <div key={g.tag} className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
+                <dt className="text-sm font-semibold md:pt-0.5">{g.tag}</dt>
+                <dd>{g.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="education" title="Education">
+          <dl className="mt-8 space-y-5">
+            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
+              <dt className="text-sm font-semibold md:pt-0.5">{credentials.school}</dt>
+              <dd>{credentials.degree}</dd>
+            </div>
+            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
+              <dt className="text-sm font-semibold md:pt-0.5">ASCM</dt>
+              <dd>
+                {credentials.cert}, {credentials.certNote.toLowerCase()}
+              </dd>
+            </div>
+          </dl>
+        </Section>
+
+        <footer className="mt-20 border-t border-rule pt-10">
+          <p className="max-w-[38rem]">
+            The best way to reach me is by email at{' '}
+            <a className="link font-medium" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            .
+          </p>
+        </footer>
       </main>
-      <Footer />
     </>
   );
 }

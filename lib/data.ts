@@ -1,8 +1,10 @@
 export const profile = {
   name: 'Benjamin Lab',
-  headline: 'Supply Chain Data Analyst — Aerospace Manufacturing',
+  headline: 'Supply chain data analyst',
   subhead:
-    'I keep an aerospace assembly line supplied and on schedule at LMI Aerospace — and I write the Python and SQL that pulls supplier, PO, and lead-time data straight out of the ERP so shortages surface before they hit the line.',
+    'I coordinate supply and delivery for an aerospace assembly line at LMI Aerospace in Auburn, Washington. I also write the Python and SQL that pulls supplier, purchase order, and lead-time data out of our ERP, so shortages show up before they reach the line.',
+  seeking: 'Looking for supply chain data analyst roles in aerospace and manufacturing, in the Seattle area or remote.',
+  githubUrl: 'https://github.com/mossfunki',
   email: 'benjaminmonroelab@gmail.com',
   linkedin: 'linkedin.com/in/benjamin-lab-monroe',
   linkedinUrl: 'https://linkedin.com/in/benjamin-lab-monroe',
@@ -53,7 +55,7 @@ export const techGroups = [
 export type Project = {
   code: string;
   name: string;
-  /** Where the work was done — employer name, or 'Personal project'. */
+  /** One sentence on where the work was done and what data it used. */
   context: string;
   problem: string;
   solution: string;
@@ -68,52 +70,52 @@ export const projects: Project[] = [
   {
     code: 'WO-01',
     name: 'AS400 Delivery & Supplier Tracking Automation',
-    context: 'LMI Aerospace — production work',
+    context: 'Production work at LMI Aerospace. Code is internal, so there is no public repository.',
     problem:
-      'Supplier deliverables, lead times, and PO commitments for a complex aerospace assembly line were tracked by hand — about 12 hours of administrative work every week, always a step behind the live system.',
+      'Supplier deliverables, lead times, and purchase order commitments for a complex aerospace assembly line were tracked by hand. That took about 12 hours a week and always lagged the live system.',
     solution:
       'Built Python and SQL pipelines that query the IBM i (AS400 DB2) database directly through pyodbc, replacing the manual tracking with automated, current views of supplier and schedule status.',
     stack: ['Python', 'pyodbc', 'SQL', 'AS400 (IBM i DB2)', 'Excel'],
-    roi: '12 hours/week of manual tracking eliminated; shortage and schedule risks are visible the same day',
+    roi: 'Removed about 12 hours a week of manual tracking. Shortage and schedule risks now show up the same day.',
     githubHref: null,
     demoHref: null,
   },
   {
     code: 'WO-02',
     name: 'Event-Driven Demand Forecasting & Dynamic Reorder Points',
-    context: 'Personal project — synthetic demand data',
+    context: 'Personal project using synthetic demand data.',
     problem:
       'Static reorder points ignore predictable demand spikes, causing stockouts during surges and excess carrying cost in quiet weeks.',
     solution:
       'Prophet forecast with event regressors (benchmarked against XGBoost) feeding a safety-stock formula at a 95% service level and a dynamic reorder point, with a Streamlit dashboard built for an ops manager.',
     stack: ['Python', 'Prophet', 'XGBoost', 'Pandas', 'Streamlit'],
-    roi: '8.3% average forecast MAPE; 33% fewer simulated stockouts than a static reorder point at equal safety-stock investment',
+    roi: '8.3% average forecast error (MAPE) and 33% fewer simulated stockouts than a static reorder point, at the same safety-stock investment.',
     githubHref: 'https://github.com/mossfunki/demand-inventory-forecast',
     demoHref: null,
   },
   {
     code: 'WO-03',
     name: 'Pacific Northwest Freight Flow Dashboard',
-    context: 'Personal project — public BTS & Census data',
+    context: 'Personal project using public Bureau of Transportation Statistics and Census data.',
     problem:
-      'Understanding how freight moves through Washington, Oregon, and Idaho — by mode, commodity, and value — means stitching together large federal datasets.',
+      'Seeing how freight moves through Washington, Oregon, and Idaho by mode, commodity, and value means stitching together large federal datasets.',
     solution:
       'Pipeline that downloads and reshapes BTS FAF5 origin-destination freight data (2018–2022) and Census ACS county data, feeding an interactive Streamlit dashboard with mode, commodity, and year-over-year views.',
     stack: ['Python', 'Pandas', 'Plotly', 'Streamlit', 'Census API'],
-    roi: 'KPI view of PNW freight value, volume, dominant mode, and top commodities, filterable by mode and year',
+    roi: 'One view of regional freight value, volume, leading modes, and top commodities, filterable by mode and year.',
     githubHref: 'https://github.com/mossfunki/pnw-supply-chain-dashboard',
     demoHref: null,
   },
   {
     code: 'WO-04',
     name: 'Seattle Last-Mile Delivery Network Analysis',
-    context: 'Personal project — OpenStreetMap road network',
+    context: 'Personal project using the OpenStreetMap road network.',
     problem:
       'How much of Seattle can the major distribution hubs reach quickly, and where does the road network bottleneck deliveries?',
     solution:
       'Modeled the drivable street network, computed 10/20/30-minute drive-time isochrones from major carrier hubs, scored zip-code coverage, and ran betweenness centrality to find routing bottlenecks.',
     stack: ['Python', 'OSMnx', 'NetworkX', 'GeoPandas', 'Folium'],
-    roi: 'Zip-level coverage gaps and the top 20 routing bottlenecks, mapped interactively',
+    roi: 'An interactive map of zip-level coverage gaps and the 20 worst routing bottlenecks.',
     githubHref: 'https://github.com/mossfunki/seattle-last-mile-logistics',
     demoHref: null,
   },
@@ -121,6 +123,8 @@ export const projects: Project[] = [
 
 export type ExperienceEntry = {
   company: string;
+  /** Short name for the schedule chart. */
+  short: string;
   title: string;
   /** Set only for non-traditional arrangements — rendered as a visible qualifier under the title. */
   engagementType?: string;
@@ -133,7 +137,8 @@ export type ExperienceEntry = {
 /** Bullets use **double-asterisk** markers around the phrase to bold — parsed by <BulletText>. */
 export const experience: ExperienceEntry[] = [
   {
-    company: 'LMI Aerospace — Sonaca Group',
+    company: 'LMI Aerospace (Sonaca Group)',
+    short: 'LMI Aerospace',
     title: 'Supply Chain & Delivery Coordinator (Customer Support Representative)',
     location: 'Auburn, WA',
     start: 'Aug 2026',
@@ -147,6 +152,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     company: 'mLab Supply',
+    short: 'mLab Supply',
     title: 'Supply Chain Analyst',
     engagementType: 'Contract',
     location: 'San Diego / Remote',
@@ -159,7 +165,8 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    company: 'Ix (Early-Stage Startup)',
+    company: 'Ix, an early-stage startup',
+    short: 'Ix',
     title: 'Data Analyst',
     engagementType: 'Contract',
     location: 'San Diego, CA',
@@ -171,7 +178,8 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    company: 'IRAR — Cal Poly Humboldt',
+    company: 'IRAR, Cal Poly Humboldt',
+    short: 'IRAR',
     title: 'Research Analyst Intern',
     location: 'Arcata, CA',
     start: 'Jan 2025',

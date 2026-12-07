@@ -3,92 +3,86 @@ import Link from 'next/link';
 import BulletText from '@/components/BulletText';
 import { credentials, experience, profile, techGroups } from '@/lib/data';
 
+/** Plain, ATS-friendly résumé. Also the source for public/resume.pdf (print to PDF). */
 export default function Resume() {
   return (
     <>
       <Head>
-        <title>{profile.name} — Resume</title>
-        <meta name="description" content={`ATS-formatted resume for ${profile.name}, ${profile.headline}.`} />
+        <title>{`${profile.name}, résumé`}</title>
+        <meta name="description" content={`Résumé for ${profile.name}, supply chain data analyst.`} />
       </Head>
 
-      <div className="mx-auto max-w-3xl px-6 py-12 print:py-0">
-        <div className="mb-8 flex items-center justify-between print:hidden">
-          <Link href="/" className="tag-label hover:text-amber">
-            ← Back
+      <main className="mx-auto max-w-page px-6 py-12 print:max-w-none print:px-0 print:py-0">
+        <nav className="print-hidden mb-10 flex items-center justify-between">
+          <Link href="/" className="link">
+            Back to site
           </Link>
-          <button
-            onClick={() => window.print()}
-            className="rounded-sm border border-line px-4 py-2 font-mono text-sm uppercase tracking-tag hover:border-amber hover:text-amber"
-          >
-            Print / Save as PDF
+          <button onClick={() => window.print()} className="link">
+            Print or save as PDF
           </button>
-        </div>
+        </nav>
 
-        <article>
-          <header className="mb-8 border-b border-line pb-6">
-            <h1 className="placard-heading text-3xl md:text-4xl">{profile.name}</h1>
-            <p className="mt-1 text-lg text-ink-dim">{profile.headline}</p>
-            <p className="mt-3 font-mono text-sm text-ink-dim">
-              {profile.email} · {profile.linkedin} · {profile.site}
-            </p>
-          </header>
+        <header className="border-b border-rule pb-5">
+          <h1 className="font-serif text-[2.25rem] font-semibold leading-tight">{profile.name}</h1>
+          <p className="mt-1 text-slate">
+            {profile.email}, {profile.linkedin}, {profile.site}
+          </p>
+        </header>
 
-          <section className="mb-8" aria-labelledby="education-heading">
-            <h2 id="education-heading" className="tag-label mb-3 text-teal">
-              Education &amp; Credentials
-            </h2>
-            <p className="text-sm text-ink">
-              {credentials.degree}, {credentials.school}
-            </p>
-            <p className="text-sm text-ink">
-              {credentials.cert} — {credentials.certNote}
-            </p>
-          </section>
+        <section className="mt-6" aria-labelledby="r-summary">
+          <h2 id="r-summary" className="font-serif text-xl font-semibold">Summary</h2>
+          <p className="mt-2">{profile.subhead}</p>
+        </section>
 
-          <section className="mb-8" aria-labelledby="skills-heading">
-            <h2 id="skills-heading" className="tag-label mb-3 text-teal">
-              Core Skills
-            </h2>
-            <dl className="space-y-1.5 text-sm">
-              {techGroups.map((g) => (
-                <div key={g.tag} className="flex gap-2">
-                  <dt className="flex-none font-semibold text-ink">{g.tag}:</dt>
-                  <dd className="text-ink-dim">{g.items.join(', ')}</dd>
+        <section className="mt-6" aria-labelledby="r-exp">
+          <h2 id="r-exp" className="font-serif text-xl font-semibold">Experience</h2>
+          <div className="mt-3 space-y-5">
+            {experience.map((e) => (
+              <div key={`${e.short}-${e.start}`} className="break-inside-avoid">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <h3 className="font-semibold">{e.title}</h3>
+                  <p className="text-sm tabular-nums text-slate">
+                    {e.start} to {e.end}
+                  </p>
                 </div>
-              ))}
-            </dl>
-          </section>
+                <p className="text-slate">
+                  {e.company}, {e.location}
+                  {e.engagementType ? `. ${e.engagementType}.` : ''}
+                </p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-5">
+                  {e.bullets.map((b, i) => (
+                    <li key={i}>
+                      <BulletText text={b} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
-          <section aria-labelledby="experience-heading">
-            <h2 id="experience-heading" className="tag-label mb-3 text-teal">
-              Experience
-            </h2>
-            <div className="space-y-6">
-              {experience.map((e) => (
-                <div key={`${e.company}-${e.start}`}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 className="font-semibold text-ink">
-                      {e.company} — {e.title}
-                      {e.engagementType ? ` (${e.engagementType})` : ''}
-                      {e.location ? <span className="font-normal text-ink-dim"> · {e.location}</span> : null}
-                    </h3>
-                    <p className="whitespace-nowrap font-mono text-xs text-ink-dim">
-                      {e.start} – {e.end}
-                    </p>
-                  </div>
-                  <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-ink-dim">
-                    {e.bullets.map((b, i) => (
-                      <li key={i}>
-                        <BulletText text={b} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </section>
-        </article>
-      </div>
+        <section className="mt-6 break-inside-avoid" aria-labelledby="r-skills">
+          <h2 id="r-skills" className="font-serif text-xl font-semibold">Skills</h2>
+          <dl className="mt-2 space-y-1">
+            {techGroups.map((g) => (
+              <div key={g.tag}>
+                <dt className="inline font-semibold">{g.tag}: </dt>
+                <dd className="inline">{g.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mt-6 break-inside-avoid" aria-labelledby="r-edu">
+          <h2 id="r-edu" className="font-serif text-xl font-semibold">Education</h2>
+          <p className="mt-2">
+            {credentials.degree}, {credentials.school}
+          </p>
+          <p>
+            {credentials.cert}, {credentials.certNote.toLowerCase()}
+          </p>
+        </section>
+      </main>
     </>
   );
 }
