@@ -28,14 +28,14 @@ export default function Schedule() {
   const years = Array.from({ length: Math.ceil(span / 12) }, (_, i) => origin + i);
 
   return (
-    <figure className="mt-8" aria-hidden="true">
-      <div className="grid grid-cols-[7.5rem_1fr] gap-x-4 text-sm sm:grid-cols-[9rem_1fr]">
+    <figure aria-hidden="true">
+      <div className="grid grid-cols-[6.5rem_1fr] gap-x-4 text-sm">
         <div />
         <div className="relative h-6">
           {years.map((y, i) => (
             <span
               key={y}
-              className="absolute top-0 tabular-nums text-slate"
+              className="absolute top-0 tabular-nums text-mist"
               style={{ left: `${((i * 12) / span) * 100}%` }}
             >
               {y}
@@ -45,17 +45,19 @@ export default function Schedule() {
 
         {rows.map((r) => (
           <div key={r.key} className="contents">
-            <div className="truncate py-1.5 text-slate">{r.label}</div>
+            <div className="truncate py-1.5 text-mist">{r.label}</div>
             <div className="relative flex items-center py-1.5">
               {years.slice(1).map((_, i) => (
                 <span
                   key={i}
-                  className="absolute inset-y-0 w-px bg-rule"
+                  className="absolute inset-y-0 w-px bg-white/10"
                   style={{ left: `${(((i + 1) * 12) / span) * 100}%` }}
                 />
               ))}
               <span
-                className={`relative block h-3 flex-none rounded-[2px] ${r.current ? 'bg-primer' : 'bg-bar'}`}
+                className={`relative block h-2.5 flex-none rounded-full ${
+                  r.current ? 'bg-primer shadow-[0_0_14px_rgba(185,194,90,0.45)]' : 'bg-white/25'
+                }`}
                 style={{
                   marginLeft: `${(r.start / span) * 100}%`,
                   width: `${((r.end - r.start + 1) / span) * 100}%`,
@@ -65,7 +67,7 @@ export default function Schedule() {
           </div>
         ))}
       </div>
-      <figcaption className="mt-3 text-sm text-slate">
+      <figcaption className="mt-3 text-sm text-mist">
         Roles by month. The overlapping bars are contract work done alongside other positions.
       </figcaption>
     </figure>

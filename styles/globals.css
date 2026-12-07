@@ -59,3 +59,131 @@ body {
     margin: 0.55in 0.6in;
   }
 }
+
+/* ---------- Blueprint sheet (home page) ---------- */
+
+.sheet {
+  background-color: #0b1118;
+  background-image:
+    linear-gradient(rgba(150, 172, 205, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 172, 205, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(150, 172, 205, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 172, 205, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+}
+
+.glow {
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, rgba(132, 152, 205, 0.38), rgba(132, 152, 205, 0) 70%);
+}
+
+/* Small square marks where frame lines cross, like an engineering drawing. */
+.tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(205, 215, 230, 0.35);
+  background: #0b1118;
+  z-index: 2;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.6rem 1.05rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-gloss {
+  color: #131a23;
+  background: linear-gradient(180deg, #ffffff 0%, #d6dbe3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.btn-gloss:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e6eaf0 100%);
+}
+.btn-primer {
+  color: #161b0b;
+  background: linear-gradient(180deg, #d6de86 0%, #a8b148 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 8px 22px rgba(185, 194, 90, 0.18);
+}
+.btn-primer:hover {
+  background: linear-gradient(180deg, #e0e795 0%, #b6bf55 100%);
+}
+.btn-ghost {
+  color: #e8ecf1;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.seg a {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: #97a3b3;
+  transition: background 140ms ease, color 140ms ease;
+}
+.seg a:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #e8ecf1;
+}
+
+.role summary {
+  list-style: none;
+}
+.role summary::-webkit-details-marker {
+  display: none;
+}
+.role[open] .chev {
+  transform: rotate(180deg);
+}
+
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+.reveal {
+  animation: blur-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+  .btn,
+  .seg a {
+    transition: none;
+  }
+}

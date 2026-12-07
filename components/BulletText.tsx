@@ -5,7 +5,7 @@ export default function BulletText({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         part.startsWith('**') && part.endsWith('**') ? (
-          <strong key={i} className="font-semibold text-ink">
+          <strong key={i} className="font-semibold">
             {part.slice(2, -2)}
           </strong>
         ) : (

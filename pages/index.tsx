@@ -1,37 +1,29 @@
 import Head from 'next/head';
 import BulletText from '@/components/BulletText';
+import ProjectArt from '@/components/ProjectArt';
 import Schedule from '@/components/Schedule';
 import { credentials, experience, profile, projects, techGroups } from '@/lib/data';
 
-function Section({
-  id,
-  title,
-  first = false,
-  children,
-}: {
-  id: string;
-  title: string;
-  first?: boolean;
-  children: React.ReactNode;
-}) {
+/** Square marks where a row's bottom edge meets the frame, like a drawing sheet. */
+function Ticks() {
   return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-title`}
-      className={first ? 'pt-16 md:pt-20' : 'relative mt-20 border-t border-rule pt-10'}
-    >
-      {first ? (
-        <span aria-hidden="true" className="mb-6 block h-[3px] w-12 bg-primer" />
-      ) : (
-        <span aria-hidden="true" className="absolute -top-px left-0 h-[3px] w-12 bg-primer" />
-      )}
-      <h2 id={`${id}-title`} className="font-serif text-[1.75rem] font-semibold leading-tight">
-        {title}
-      </h2>
-      {children}
-    </section>
+    <>
+      <span aria-hidden="true" className="tick -bottom-[5px] -left-[5px]" />
+      <span aria-hidden="true" className="tick -bottom-[5px] -right-[5px]" />
+    </>
   );
 }
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="font-serif text-xl italic text-mist">{children}</p>;
+}
+
+const MONOGRAM: Record<string, string> = {
+  'LMI Aerospace': 'LMI',
+  'mLab Supply': 'mL',
+  Ix: 'Ix',
+  IRAR: 'IR',
+};
 
 export default function Home() {
   return (
@@ -39,173 +31,254 @@ export default function Home() {
       <Head>
         <title>{`${profile.name}, supply chain data analyst`}</title>
         <meta name="description" content={profile.subhead} />
+        <meta name="theme-color" content="#0B1118" />
+        <style>{`html{background:#0B1118}`}</style>
       </Head>
 
-      <header className="on-band border-b-[6px] border-primer bg-band text-white">
-        <div className="mx-auto max-w-page px-6 pt-16 md:pt-24">
-          <div className="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h1 className="font-serif text-[2.75rem] font-semibold leading-[1.1] tracking-[-0.01em] md:text-[3.5rem]">
-                {profile.name}
-              </h1>
-              <p className="mt-2 text-xl text-band-muted">Supply chain data analyst</p>
+      <div className="sheet on-band min-h-screen overflow-x-clip text-frost">
+        <nav className="sticky top-0 z-30 border-b border-hair bg-night/80 backdrop-blur-md">
+          <div className="relative mx-auto flex h-14 max-w-[75rem] items-center justify-between border-x border-hair px-4 md:px-6">
+            <div className="hidden md:block">
+              <div className="seg">
+                <a href="#story">Story</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+              </div>
             </div>
-            <img
-              src="/portrait.jpg"
-              alt={`Portrait of ${profile.name}`}
-              width={112}
-              height={112}
-              className="h-24 w-24 flex-none rounded-lg object-cover shadow-[0_0_0_3px_#1F2D3F,0_0_0_5px_#B9C25A] sm:h-32 sm:w-32"
-            />
-          </div>
-          <p className="mt-8 max-w-[38rem] text-[1.1875rem] leading-relaxed">{profile.subhead}</p>
-          <p className="mt-4 max-w-[38rem] text-band-muted">{profile.seeking}</p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              className="rounded-md bg-primer px-5 py-2.5 font-semibold text-band transition-colors hover:bg-[#cdd67a]"
-              href={`mailto:${profile.email}`}
-            >
+            <span className="font-medium md:absolute md:left-1/2 md:-translate-x-1/2">{profile.name}</span>
+            <a className="btn btn-gloss text-sm" href={`mailto:${profile.email}`}>
               Email me
             </a>
-            <a
-              className="rounded-md px-5 py-2.5 font-semibold text-white ring-1 ring-inset ring-white/40 transition-colors hover:bg-white/10 hover:ring-white/70"
-              href={profile.resumeHref}
-              download
-            >
-              Download résumé
-            </a>
-            <a className="link font-medium" href={profile.linkedinUrl}>
-              LinkedIn
-            </a>
-            <a className="link font-medium" href={profile.githubUrl}>
-              GitHub
-            </a>
           </div>
+        </nav>
 
-          <dl className="mt-14 grid grid-cols-1 border-t border-white/15 sm:grid-cols-3">
-            {profile.facts.map((f, i) => (
-              <div
-                key={f.label}
-                className={`py-5 sm:px-6 ${i === 0 ? 'sm:pl-0' : 'border-t border-white/15 sm:border-l sm:border-t-0'}`}
+        <main className="mx-auto max-w-[75rem] border-x border-hair">
+          {/* Hero */}
+          <section className="relative overflow-hidden border-b border-hair">
+            <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-[26rem]" />
+            <div className="relative px-6 pb-14 pt-28 md:px-8 md:pt-44">
+              <p className="reveal text-mist">Supply chain data analyst, Auburn, Washington</p>
+              <h1
+                className="reveal mt-5 max-w-[64rem] font-serif text-[2.5rem] font-light leading-[1.08] tracking-[-0.015em] md:text-[4.25rem]"
+                style={{ animationDelay: '120ms' }}
               >
-                <dt className="text-sm text-band-muted">{f.label}</dt>
-                <dd className="mt-1 font-medium">{f.value}</dd>
+                {profile.statement}
+              </h1>
+              <div className="reveal mt-10 flex flex-wrap gap-3" style={{ animationDelay: '260ms' }}>
+                <a className="btn btn-primer" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
+                <a className="btn btn-gloss" href={profile.resumeHref} download>
+                  Download résumé
+                </a>
+                <a className="btn btn-ghost" href={profile.linkedinUrl}>
+                  LinkedIn
+                </a>
               </div>
-            ))}
-          </dl>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-page px-6 pb-24">
-        <Section id="experience" title="Experience" first>
-          <Schedule />
-
-          <div className="mt-12 space-y-12">
-            {experience.map((e) => (
-              <article
-                key={`${e.short}-${e.start}`}
-                className={`grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr] ${
-                  e.end === 'Present' ? '-ml-5 border-l-[3px] border-primer pl-[17px]' : ''
-                }`}
-              >
-                <p className="text-sm tabular-nums text-slate md:pt-1">
-                  {e.start} to {e.end}
-                  {e.end === 'Present' && <span className="mt-1 block font-semibold text-primer-ink">Current role</span>}
-                </p>
-                <div>
-                  <h3 className="text-lg font-semibold leading-snug">{e.title}</h3>
-                  <p className="text-slate">
-                    {e.company}, {e.location}
-                    {e.engagementType ? `. ${e.engagementType}.` : ''}
-                  </p>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-bar">
-                    {e.bullets.map((b, i) => (
-                      <li key={i}>
-                        <BulletText text={b} />
-                      </li>
-                    ))}
-                  </ul>
+            </div>
+            <dl className="relative grid border-t border-hair sm:grid-cols-3">
+              {profile.facts.map((f, i) => (
+                <div key={f.label} className={`px-6 py-5 md:px-8 ${i > 0 ? 'border-t border-hair sm:border-l sm:border-t-0' : ''}`}>
+                  <dt className="text-sm text-mist">{f.label}</dt>
+                  <dd className="mt-1 font-medium">{f.value}</dd>
                 </div>
-              </article>
-            ))}
-          </div>
-        </Section>
+              ))}
+            </dl>
+            <Ticks />
+          </section>
 
-        <Section id="projects" title="Selected projects">
-          <div className="mt-8 space-y-12">
-            {projects.map((p) => (
-              <article key={p.code}>
-                <h3 className="text-lg font-semibold leading-snug">
-                  {p.githubHref ? (
-                    <a className="link" href={p.githubHref}>
-                      {p.name}
-                    </a>
-                  ) : (
-                    p.name
-                  )}
-                </h3>
-                <p className="text-sm text-slate">{p.context}</p>
-                <p className="mt-3">
-                  {p.problem} {p.solution}
-                </p>
-                <p className="mt-3">
-                  <span className="font-semibold text-primer-ink">Result: </span>
-                  {p.roi}
-                </p>
-                <p className="mt-2 text-sm text-slate">Tools: {p.stack.join(', ')}</p>
-              </article>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="skills" title="Skills">
-          <dl className="mt-8 space-y-5">
-            {techGroups.map((g) => (
-              <div key={g.tag} className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
-                <dt className="text-sm font-semibold md:pt-0.5">{g.tag}</dt>
-                <dd>{g.items.join(', ')}</dd>
+          {/* Story */}
+          <section id="story" className="relative grid scroll-mt-14 border-b border-hair bg-night md:grid-cols-2">
+            <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
+              <Label>How I got here</Label>
+              <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
+                {profile.story.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
               </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section id="education" title="Education">
-          <dl className="mt-8 space-y-5">
-            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
-              <dt className="text-sm font-semibold md:pt-0.5">{credentials.school}</dt>
-              <dd>{credentials.degree}</dd>
             </div>
-            <div className="grid gap-x-8 gap-y-1 md:grid-cols-[9rem_1fr]">
-              <dt className="text-sm font-semibold md:pt-0.5">ASCM</dt>
-              <dd>
-                {credentials.cert}, {credentials.certNote.toLowerCase()}
-              </dd>
+            <div className="flex items-center justify-center border-t border-hair px-6 py-16 md:border-t-0">
+              <figure className="relative w-60 md:w-64">
+                <span aria-hidden="true" className="absolute inset-0 -rotate-6 rounded-[3px] bg-[#e9e9e4] shadow-xl" />
+                <span aria-hidden="true" className="absolute inset-0 rotate-[5deg] rounded-[3px] bg-[#f1f1ec] shadow-xl" />
+                <div className="relative -rotate-1 rounded-[3px] bg-[#f7f7f3] p-3 pb-14 shadow-[0_24px_50px_rgba(0,0,0,0.55)]">
+                  <img
+                    src="/portrait.jpg"
+                    alt={`Portrait of ${profile.name}`}
+                    width={480}
+                    height={480}
+                    className="aspect-square w-full object-cover"
+                  />
+                  <figcaption className="absolute inset-x-0 bottom-4 text-center font-serif text-lg italic text-[#2a2f36]">
+                    Off the clock
+                  </figcaption>
+                </div>
+              </figure>
             </div>
-          </dl>
-        </Section>
+            <Ticks />
+          </section>
 
-      </main>
-
-      <footer className="on-band border-t-[6px] border-primer bg-band text-white">
-        <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-14 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-serif text-2xl font-semibold">Let&apos;s talk supply chain.</p>
-            <p className="mt-1 text-band-muted">
-              Email is the best way to reach me:{' '}
-              <a className="link font-medium text-white" href={`mailto:${profile.email}`}>
-                {profile.email}
+          {/* Experience */}
+          <section id="experience" className="relative grid scroll-mt-14 border-b border-hair bg-night md:grid-cols-[1.15fr_1fr]">
+            <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
+              <Label>Where I&apos;ve worked</Label>
+              <div className="mt-6">
+                {experience.map((e) => {
+                  const current = e.end === 'Present';
+                  return (
+                    <details key={`${e.short}-${e.start}`} className="role group border-b border-hair last:border-b-0" open={current}>
+                      <summary className="flex cursor-pointer items-center gap-4 py-4">
+                        <span
+                          aria-hidden="true"
+                          className={`grid h-11 w-11 flex-none place-items-center rounded-xl text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${
+                            current ? 'bg-primer text-[#161b0b]' : 'bg-white/[0.07] text-frost ring-1 ring-inset ring-white/10'
+                          }`}
+                        >
+                          {MONOGRAM[e.short] ?? e.short.slice(0, 2)}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-medium leading-snug">{e.title}</span>
+                          <span className="block text-sm text-mist">
+                            at {e.company}
+                            {e.engagementType ? `, ${e.engagementType.toLowerCase()}` : ''}
+                          </span>
+                        </span>
+                        <span className="hidden flex-none text-right text-sm tabular-nums text-mist sm:block">
+                          {e.start} to {e.end === 'Present' ? 'now' : e.end}
+                        </span>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" className="chev h-4 w-4 flex-none text-mist transition-transform">
+                          <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                        </svg>
+                      </summary>
+                      <div className="pb-5 pl-[3.75rem]">
+                        <p className="mb-2 text-sm tabular-nums text-mist sm:hidden">
+                          {e.start} to {e.end === 'Present' ? 'now' : e.end}
+                        </p>
+                        <ul className="list-disc space-y-2 pl-4 text-[0.9375rem] leading-relaxed text-frost/85 marker:text-white/30">
+                          {e.bullets.map((b, i) => (
+                            <li key={i}>
+                              <BulletText text={b} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="border-t border-hair px-6 py-12 md:border-t-0 md:px-8 md:py-14">
+              <Label>Where I stand</Label>
+              <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
+                {profile.stance.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-10">
+                <Schedule />
+              </div>
+              <a className="btn btn-gloss mt-10" href={profile.resumeHref} download>
+                Download my résumé
               </a>
-            </p>
-          </div>
-          <a
-            className="self-start rounded-md bg-primer px-5 py-2.5 font-semibold text-band transition-colors hover:bg-[#cdd67a] sm:self-auto"
-            href={`mailto:${profile.email}`}
-          >
-            Email me
-          </a>
-        </div>
-      </footer>
+            </div>
+            <Ticks />
+          </section>
+
+          {/* Projects */}
+          <section id="projects" className="relative scroll-mt-14 border-b border-hair bg-night">
+            <div className="px-6 pt-12 md:px-8 md:pt-14">
+              <Label>Selected projects</Label>
+            </div>
+            <div className="grid gap-5 px-6 pb-12 pt-6 md:grid-cols-2 md:px-8 md:pb-14">
+              {projects.map((p) => (
+                <article key={p.code} className="overflow-hidden rounded-2xl bg-white/[0.03] ring-1 ring-inset ring-white/10">
+                  <div className="aspect-[480/220] border-b border-hair bg-[#0E1620] px-4 py-3">
+                    <ProjectArt code={p.code} />
+                  </div>
+                  <div className="p-6">
+                    <p className="font-serif text-[0.95rem] italic text-mist">{p.context}</p>
+                    <h3 className="mt-2 text-lg font-semibold leading-snug">{p.name}</h3>
+                    <p className="mt-3 text-[0.9375rem] leading-relaxed text-frost/85">
+                      {p.problem} {p.solution}
+                    </p>
+                    <p className="mt-4 text-[0.9375rem] leading-relaxed">
+                      <span className="font-semibold text-primer">Result: </span>
+                      {p.roi}
+                    </p>
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {p.stack.map((t) => (
+                        <li key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-mist ring-1 ring-inset ring-white/10">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    {p.githubHref && (
+                      <a className="link mt-5 inline-block text-sm font-medium" href={p.githubHref}>
+                        View the code on GitHub
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <Ticks />
+          </section>
+
+          {/* Skills + education */}
+          <section className="relative grid border-b border-hair bg-night md:grid-cols-2">
+            <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
+              <Label>What I work with</Label>
+              <dl className="mt-6 space-y-5">
+                {techGroups.map((g) => (
+                  <div key={g.tag}>
+                    <dt className="text-sm font-medium text-frost">{g.tag}</dt>
+                    <dd className="mt-1 text-[0.9375rem] leading-relaxed text-mist">{g.items.join(', ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="border-t border-hair px-6 py-12 md:border-t-0 md:px-8 md:py-14">
+              <Label>Education</Label>
+              <dl className="mt-6 space-y-5">
+                <div>
+                  <dt className="text-sm font-medium">{credentials.school}</dt>
+                  <dd className="mt-1 text-[0.9375rem] text-mist">{credentials.degree}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium">ASCM</dt>
+                  <dd className="mt-1 text-[0.9375rem] text-mist">
+                    {credentials.cert}, {credentials.certNote.toLowerCase()}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <Ticks />
+          </section>
+
+          {/* Contact */}
+          <footer className="relative overflow-hidden">
+            <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-72 opacity-60" />
+            <div className="relative px-6 py-20 md:px-8 md:py-24">
+              <h2 className="max-w-[40rem] font-serif text-[2.25rem] font-light leading-[1.1] md:text-[3rem]">
+                Hiring for supply chain analytics? I&apos;d like to hear about it.
+              </h2>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a className="btn btn-primer" href={`mailto:${profile.email}`}>
+                  Email me
+                </a>
+                <a className="btn btn-ghost" href={profile.linkedinUrl}>
+                  LinkedIn
+                </a>
+                <a className="btn btn-ghost" href={profile.githubUrl}>
+                  GitHub
+                </a>
+              </div>
+              <p className="mt-8 text-sm text-mist">{profile.email}</p>
+            </div>
+          </footer>
+        </main>
+        <div className="mx-auto h-16 max-w-[75rem] border-x border-hair" />
+      </div>
     </>
   );
 }
