@@ -79,7 +79,7 @@ export default function Resume() {
             {credentials.degree}, {credentials.school}
           </p>
           <p>
-            {credentials.cert} ({credentials.certNote})
+            {credentials.cert}, {credentials.certNote}
           </p>
         </section>
       </main>

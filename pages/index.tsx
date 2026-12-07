@@ -38,7 +38,7 @@ export default function Home() {
 
       <div className="sheet on-band min-h-screen overflow-x-clip text-frost">
         <nav className="sticky top-0 z-30 border-b border-hair bg-night/80 backdrop-blur-md">
-          <div className="relative mx-auto flex h-14 max-w-[75rem] items-center justify-between border-x border-hair px-4 md:px-6">
+          <div className="relative mx-3 flex h-14 items-center justify-between border-x border-hair md:mx-6 px-4 md:px-6">
             <div className="hidden md:block">
               <div className="seg">
                 <a href="#story">Story</a>
@@ -54,7 +54,7 @@ export default function Home() {
           </div>
         </nav>
 
-        <main className="mx-auto max-w-[75rem] border-x border-hair">
+        <main className="mx-3 border-x border-hair md:mx-6">
           {/* Hero */}
           <section className="relative overflow-hidden border-b border-hair">
             <div aria-hidden="true" className="glow pointer-events-none absolute inset-x-0 top-0 h-[26rem]" />
@@ -100,7 +100,7 @@ export default function Home() {
           <section id="story" className="relative grid scroll-mt-14 border-b border-hair bg-night md:grid-cols-2">
             <div className="px-6 py-12 md:border-r md:border-hair md:px-8 md:py-14">
               <Label>How I Got Here</Label>
-              <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
+              <div className="mt-6 max-w-[42rem] space-y-5 leading-relaxed text-frost/90">
                 {profile.story.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -178,7 +178,7 @@ export default function Home() {
             </div>
             <div className="border-t border-hair px-6 py-12 md:border-t-0 md:px-8 md:py-14">
               <Label>Where I Stand</Label>
-              <div className="mt-6 max-w-[34rem] space-y-5 leading-relaxed text-frost/90">
+              <div className="mt-6 max-w-[42rem] space-y-5 leading-relaxed text-frost/90">
                 {profile.stance.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -199,7 +199,7 @@ export default function Home() {
             <div className="px-6 pt-12 md:px-8 md:pt-14">
               <Label>Selected Projects</Label>
             </div>
-            <div className="grid gap-5 px-6 pb-12 pt-6 md:grid-cols-2 md:px-8 md:pb-14">
+            <div className="grid gap-5 px-6 pb-12 pt-6 md:grid-cols-2 md:px-8 md:pb-14 2xl:grid-cols-4">
               {projects.map((p) => (
                 <article key={p.code} className="overflow-hidden rounded-2xl bg-white/[0.03] ring-1 ring-inset ring-white/10">
                   <div className="aspect-[480/220] border-b border-hair bg-[#0E1620] px-4 py-3">
@@ -257,7 +257,7 @@ export default function Home() {
                 <div>
                   <dt className="text-sm font-medium">ASCM</dt>
                   <dd className="mt-1 text-[0.9375rem] text-mist">
-                    {credentials.cert} ({credentials.certNote})
+                    {credentials.cert}, {credentials.certNote}
                   </dd>
                 </div>
               </dl>
@@ -290,7 +290,7 @@ export default function Home() {
             </div>
           </footer>
         </main>
-        <div className="mx-auto h-16 max-w-[75rem] border-x border-hair" />
+        <div className="mx-3 h-16 border-x border-hair md:mx-6" />
       </div>
     </>
   );
